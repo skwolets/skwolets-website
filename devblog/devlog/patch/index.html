@@ -91,13 +91,13 @@
             </div>
 
             <div>
-                <span>NEW</span>
-                Implemented persistent TCP connections between Dedicated Servers and the Master Server.
+                <span>UPDATE</span>
+                Separated client-facing HTTPS communication from the Dedicated Server connection channel.
             </div>
 
             <div>
-                <span>UPDATE</span>
-                Separated client-facing HTTPS communication from the Dedicated Server connection channel.
+                <span>NEW</span>
+                Implemented persistent TCP connections between Dedicated Servers and the Master Server.
             </div>
 
             <div>
@@ -142,11 +142,6 @@
 
             <div>
                 <span>NEW</span>
-                Implemented connection reservations and reservation expiration through TTL.
-            </div>
-
-            <div>
-                <span>NEW</span>
                 Introduced Nginx reverse proxy for HTTPS and TCP traffic.
             </div>
 
@@ -158,6 +153,31 @@
             <div>
                 <span>UPDATE</span>
                 Improved runtime logging and diagnostic output.
+            </div>
+
+            <div>
+                <span>FIX</span>
+                Fixed connection handling and cleanup when Dedicated Servers disconnect unexpectedly.
+            </div>
+
+            <div>
+                <span>FIX</span>
+                Fixed stale server registrations after unexpected connection loss.
+            </div>
+
+            <div>
+                <span>FIX</span>
+                Fixed queue reservation expiration and TTL handling.
+            </div>
+
+            <div>
+                <span>FIX</span>
+                Fixed player count synchronization when players join or leave Dedicated Servers.
+            </div>
+
+            <div>
+                <span>FIX</span>
+                Fixed connection state validation and server authentication handling.
             </div>
 
         </div>
