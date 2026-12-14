@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -19,13 +20,13 @@
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Patch Notes — SKWOLETS">
-    <meta property="og:description" content="Development history, technical changes and improvements across SKWOLETS systems.">
+    <meta property="og:description" content="Development updates, additions, improvements and fixes across SKWOLETS.">
     <meta property="og:image" content="https://skwolets.com/favicon/og-image.png">
     <meta property="og:site_name" content="SKWOLETS">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Patch Notes — SKWOLETS">
-    <meta name="twitter:description" content="Development history, technical changes and improvements across SKWOLETS systems.">
+    <meta name="twitter:description" content="Development updates, additions, improvements and fixes across SKWOLETS.">
     <meta name="twitter:image" content="https://skwolets.com/favicon/og-image.png">
 
 </head>
@@ -58,9 +59,13 @@
         </div>
 
         <h1>
-            PATCH NOTES<br>
-            & CHANGE HISTORY
+            PATCH<br>
+            NOTES
         </h1>
+
+        <p>
+            Development changes, additions and fixes
+        </p>
 
     </div>
 
@@ -75,369 +80,330 @@
 
 
     <!-- ========================================================
-         MASTER SERVER
+         PATCH 001
     ========================================================= -->
 
     <section class="log-section">
 
-        <div class="section-number">01 / SYSTEM</div>
+        <div class="section-number">001 / MASTER SERVER</div>
 
         <h2>
-            MASTER SERVER
+            MASTER SERVER REWORK
         </h2>
 
-        <p class="lead">
-            Development history of the Skwolets Master Server,
-            from its initial implementation to the current architecture.
-        </p>
+        <div class="control-list">
 
-
-        <!-- ENTRY 001 -->
-
-        <div class="log-section">
-
-            <div class="section-number">001 / INITIAL REWORK</div>
-
-            <h2>
-                C++ REIMPLEMENTATION
-            </h2>
-
-            <div class="control-list">
-
-                <div>
-                    <span>UPDATE</span>
-                    Rewritten the Master Server from Python to C++.
-                </div>
-
-                <div>
-                    <span>UPDATE</span>
-                    Migrated the runtime environment from Windows to Linux.
-                </div>
-
-                <div>
-                    <span>UPDATE</span>
-                    Reworked the internal server architecture and connection lifecycle.
-                </div>
-
-                <div>
-                    <span>NEW</span>
-                    Introduced SQLite-based persistent storage.
-                </div>
-
+            <div>
+                <span>UPDATE</span>
+                Rewritten the Master Server from Python to C++.
             </div>
 
-        </div>
-
-
-        <!-- ENTRY 002 -->
-
-        <div class="log-section section-black">
-
-            <div class="section-number">002 / COMMUNICATION</div>
-
-            <h2>
-                NETWORK ARCHITECTURE
-            </h2>
-
-            <div class="control-list">
-
-                <div>
-                    <span>NEW</span>
-                    Introduced a dedicated binary protocol for Dedicated Server communication.
-                </div>
-
-                <div>
-                    <span>NEW</span>
-                    Implemented persistent TCP connections between Dedicated Servers and the Master Server.
-                </div>
-
-                <div>
-                    <span>UPDATE</span>
-                    Separated client-facing HTTPS communication from the Dedicated Server connection channel.
-                </div>
-
-                <div>
-                    <span>NEW</span>
-                    Added TLS encryption for Dedicated Server communication.
-                </div>
-
+            <div>
+                <span>UPDATE</span>
+                Migrated the runtime environment from Windows to Linux.
             </div>
 
-        </div>
-
-
-        <!-- ENTRY 003 -->
-
-        <div class="log-section">
-
-            <div class="section-number">003 / AUTHENTICATION</div>
-
-            <h2>
-                SERVER IDENTITY & SECURITY
-            </h2>
-
-            <div class="control-list">
-
-                <div>
-                    <span>NEW</span>
-                    Introduced individual authentication tokens for Dedicated Servers.
-                </div>
-
-                <div>
-                    <span>NEW</span>
-                    Added persistent server identity storage.
-                </div>
-
-                <div>
-                    <span>NEW</span>
-                    Implemented a dedicated Root Certificate Authority for certificate-based verification.
-                </div>
-
-                <div>
-                    <span>UPDATE</span>
-                    Reworked server identity validation and connection authentication.
-                </div>
-
+            <div>
+                <span>UPDATE</span>
+                Reworked the internal server architecture and connection lifecycle.
             </div>
 
-        </div>
-
-
-        <!-- ENTRY 004 -->
-
-        <div class="log-section section-black">
-
-            <div class="section-number">004 / UNREAL ENGINE</div>
-
-            <h2>
-                DEDICATED SERVER INTEGRATION
-            </h2>
-
-            <div class="control-list">
-
-                <div>
-                    <span>NEW</span>
-                    Integrated the Master Server Gateway directly into the Unreal Engine Dedicated Server.
-                </div>
-
-                <div>
-                    <span>NEW</span>
-                    Added automatic Dedicated Server registration and identity provisioning.
-                </div>
-
-                <div>
-                    <span>UPDATE</span>
-                    Integrated player connection state updates into the existing Gateway communication channel.
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- ENTRY 005 -->
-
-        <div class="log-section">
-
-            <div class="section-number">005 / SERVER MANAGEMENT</div>
-
-            <h2>
-                SERVER STATE & DISCOVERY
-            </h2>
-
-            <div class="control-list">
-
-                <div>
-                    <span>UPDATE</span>
-                    Reworked Dedicated Server registration and runtime state synchronization.
-                </div>
-
-                <div>
-                    <span>NEW</span>
-                    Added immediate player count updates when players join or leave a Dedicated Server.
-                </div>
-
-                <div>
-                    <span>NEW</span>
-                    Added server browser information for player count, queue size and time of day.
-                </div>
-
-                <div>
-                    <span>UPDATE</span>
-                    Improved server availability tracking and disconnection handling.
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- ENTRY 006 -->
-
-        <div class="log-section section-black">
-
-            <div class="section-number">006 / NETWORKING</div>
-
-            <h2>
-                DIRECT SERVER PING
-            </h2>
-
-            <div class="control-list">
-
-                <div>
-                    <span>NEW</span>
-                    Implemented direct client-to-server ping measurement through the Unreal Engine networking layer.
-                </div>
-
-                <div>
-                    <span>UPDATE</span>
-                    Ping is measured against each Dedicated Server individually, rather than against the Master Server.
-                </div>
-
-                <div>
-                    <span>UPDATE</span>
-                    Integrated ping measurement into the existing gameplay UDP communication.
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- ENTRY 007 -->
-
-        <div class="log-section">
-
-            <div class="section-number">007 / QUEUE SYSTEM</div>
-
-            <h2>
-                QUEUES & RESERVATIONS
-            </h2>
-
-            <div class="control-list">
-
-                <div>
-                    <span>NEW</span>
-                    Introduced server-specific player queues.
-                </div>
-
-                <div>
-                    <span>UPDATE</span>
-                    Added queue position and connection eligibility tracking.
-                </div>
-
-                <div>
-                    <span>NEW</span>
-                    Implemented connection reservations.
-                </div>
-
-                <div>
-                    <span>NEW</span>
-                    Added reservation expiration through TTL.
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- ENTRY 008 -->
-
-        <div class="log-section section-black">
-
-            <div class="section-number">008 / INFRASTRUCTURE</div>
-
-            <h2>
-                DEPLOYMENT & INFRASTRUCTURE
-            </h2>
-
-            <div class="control-list">
-
-                <div>
-                    <span>NEW</span>
-                    Added Linux systemd service management.
-                </div>
-
-                <div>
-                    <span>NEW</span>
-                    Introduced Nginx reverse proxy for HTTPS and TCP traffic.
-                </div>
-
-                <div>
-                    <span>UPDATE</span>
-                    Configured connection and request limits.
-                </div>
-
-                <div>
-                    <span>UPDATE</span>
-                    Updated TLS certificate deployment and server-side configuration.
-                </div>
-
-                <div>
-                    <span>UPDATE</span>
-                    Improved runtime logging and diagnostic output.
-                </div>
-
+            <div>
+                <span>NEW</span>
+                Introduced SQLite-based persistent storage.
             </div>
 
         </div>
 
     </section>
-
 
 
     <!-- ========================================================
-         FUTURE SYSTEMS
-
-         Duplicate this section when adding another system.
-
-         Example:
-         02 / ITEMS
-         001 / ITEM ARCHITECTURE
-         002 / JSON CONFIGURATION
-         003 / RUNTIME ASSETS
+         PATCH 002
     ========================================================= -->
 
-
-    <!--
     <section class="log-section section-black">
 
-        <div class="section-number">02 / SYSTEM</div>
+        <div class="section-number">002 / MASTER SERVER</div>
 
         <h2>
-            ITEMS
+            COMMUNICATION PROTOCOL
         </h2>
 
-        <p class="lead">
-            Development history of the item system.
-        </p>
+        <div class="control-list">
 
-        <div class="log-section">
+            <div>
+                <span>NEW</span>
+                Introduced a dedicated binary protocol for Dedicated Server communication.
+            </div>
 
-            <div class="section-number">001 / ITEM ARCHITECTURE</div>
+            <div>
+                <span>NEW</span>
+                Implemented persistent TCP connections between Dedicated Servers and the Master Server.
+            </div>
 
-            <h2>
-                ITEM SYSTEM REWORK
-            </h2>
+            <div>
+                <span>UPDATE</span>
+                Separated client-facing HTTPS communication from the Dedicated Server connection channel.
+            </div>
 
-            <div class="control-list">
-
-                <div>
-                    <span>NEW</span>
-                    Description of the change.
-                </div>
-
-                <div>
-                    <span>UPDATE</span>
-                    Description of the update.
-                </div>
-
+            <div>
+                <span>NEW</span>
+                Added TLS encryption for Dedicated Server communication.
             </div>
 
         </div>
 
     </section>
-    -->
+
+
+    <!-- ========================================================
+         PATCH 003
+    ========================================================= -->
+
+    <section class="log-section">
+
+        <div class="section-number">003 / MASTER SERVER</div>
+
+        <h2>
+            SERVER IDENTITY & AUTHENTICATION
+        </h2>
+
+        <div class="control-list">
+
+            <div>
+                <span>NEW</span>
+                Introduced individual authentication tokens for Dedicated Servers.
+            </div>
+
+            <div>
+                <span>NEW</span>
+                Added persistent server identity storage.
+            </div>
+
+            <div>
+                <span>NEW</span>
+                Introduced a dedicated Root Certificate Authority for certificate-based verification.
+            </div>
+
+            <div>
+                <span>UPDATE</span>
+                Reworked server identity validation and connection authentication.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================================================
+         PATCH 004
+    ========================================================= -->
+
+    <section class="log-section section-black">
+
+        <div class="section-number">004 / MASTER SERVER</div>
+
+        <h2>
+            UNREAL ENGINE INTEGRATION
+        </h2>
+
+        <div class="control-list">
+
+            <div>
+                <span>NEW</span>
+                Integrated the Master Server Gateway directly into the Unreal Engine Dedicated Server.
+            </div>
+
+            <div>
+                <span>NEW</span>
+                Added automatic Dedicated Server registration and identity provisioning.
+            </div>
+
+            <div>
+                <span>UPDATE</span>
+                Integrated player connection state updates into the existing Gateway communication channel.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================================================
+         PATCH 005
+    ========================================================= -->
+
+    <section class="log-section">
+
+        <div class="section-number">005 / MASTER SERVER</div>
+
+        <h2>
+            SERVER DISCOVERY & STATE
+        </h2>
+
+        <div class="control-list">
+
+            <div>
+                <span>UPDATE</span>
+                Reworked Dedicated Server registration and runtime state synchronization.
+            </div>
+
+            <div>
+                <span>NEW</span>
+                Added immediate player count updates when players join or leave a Dedicated Server.
+            </div>
+
+            <div>
+                <span>NEW</span>
+                Added server browser information for player count, queue size and time of day.
+            </div>
+
+            <div>
+                <span>UPDATE</span>
+                Improved server availability tracking and disconnection handling.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================================================
+         PATCH 006
+    ========================================================= -->
+
+    <section class="log-section section-black">
+
+        <div class="section-number">006 / MASTER SERVER</div>
+
+        <h2>
+            DIRECT SERVER PING
+        </h2>
+
+        <div class="control-list">
+
+            <div>
+                <span>NEW</span>
+                Implemented direct client-to-server ping measurement through the Unreal Engine networking layer.
+            </div>
+
+            <div>
+                <span>UPDATE</span>
+                Ping is measured against each Dedicated Server individually, rather than against the Master Server.
+            </div>
+
+            <div>
+                <span>UPDATE</span>
+                Integrated ping measurement into the existing gameplay UDP communication.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================================================
+         PATCH 007
+    ========================================================= -->
+
+    <section class="log-section">
+
+        <div class="section-number">007 / MASTER SERVER</div>
+
+        <h2>
+            QUEUE & RESERVATION SYSTEM
+        </h2>
+
+        <div class="control-list">
+
+            <div>
+                <span>NEW</span>
+                Introduced server-specific player queues.
+            </div>
+
+            <div>
+                <span>UPDATE</span>
+                Added queue position and connection eligibility tracking.
+            </div>
+
+            <div>
+                <span>NEW</span>
+                Implemented connection reservations.
+            </div>
+
+            <div>
+                <span>NEW</span>
+                Added reservation expiration through TTL.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================================================
+         PATCH 008
+    ========================================================= -->
+
+    <section class="log-section section-black">
+
+        <div class="section-number">008 / MASTER SERVER</div>
+
+        <h2>
+            SERVER INFRASTRUCTURE
+        </h2>
+
+        <div class="control-list">
+
+            <div>
+                <span>NEW</span>
+                Added Linux systemd service management.
+            </div>
+
+            <div>
+                <span>NEW</span>
+                Introduced Nginx reverse proxy for HTTPS and TCP traffic.
+            </div>
+
+            <div>
+                <span>UPDATE</span>
+                Configured connection and request limits.
+            </div>
+
+            <div>
+                <span>UPDATE</span>
+                Updated TLS certificate deployment and server-side configuration.
+            </div>
+
+            <div>
+                <span>UPDATE</span>
+                Improved runtime logging and diagnostic output.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================================================
+         FUTURE PATCHES
+
+         Add new systems and updates here.
+         Continue the global numbering.
+
+         Example:
+
+         009 / ITEMS
+         ITEM DEFINITION SYSTEM
+
+         010 / INVENTORY
+         INVENTORY ARCHITECTURE
+
+         011 / MASTER SERVER
+         GLOBAL PRIORITY SYSTEM
+
+    ========================================================= -->
 
 
     <!-- ========================================================
@@ -452,18 +418,23 @@
         </h2>
 
         <p class="lead">
-            Every system evolves independently as part of SKWOLETS.
+            Every update is part of the ongoing development of SKWOLETS.
         </p>
 
         <p>
-            This page documents the technical changes, improvements
-            and development history across the project.
+            This changelog documents new features, architectural changes,
+            improvements and fixes across the project.
         </p>
 
-        <p>
-            New systems and their development histories will be added
-            as development progresses.
-        </p>
+        <div class="final-statement">
+
+            <span>SKWOLETS / DEVELOPMENT LOG</span>
+
+            <strong>
+                Every change moves the project forward.
+            </strong>
+
+        </div>
 
     </section>
 
@@ -515,3 +486,4 @@ backToTop.addEventListener("click", () => {
 
 </body>
 </html>
+```
