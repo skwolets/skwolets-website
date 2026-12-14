@@ -604,6 +604,11 @@ footer {
     background: #111;
 }
 
+.inline-link,
+.inline-link:visited,
+.inline-link:hover {
+    color: #551A8B;
+}
 
 /* MOBILE */
 
