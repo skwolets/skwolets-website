@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Патч 0.3.10466 — SKWOLETS</title>
+
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/devblog/style.css">
+    <link rel="stylesheet" href="/devblog/devlog/master-server/style.css">
+
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="/favicon/site.webmanifest">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Патч 0.3.10466 — SKWOLETS">
+    <meta property="og:description" content="Изменения разработки, новые возможности, оптимизации и исправления в патче SKWOLETS 0.3.10466.">
+
+    <meta property="og:image" content="https://skwolets.com/favicon/og-image.png">
+    <meta property="og:site_name" content="SKWOLETS">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Патч 0.3.10466 — SKWOLETS">
+    <meta name="twitter:description" content="Изменения разработки, новые возможности, оптимизации и исправления в патче SKWOLETS 0.3.10466.">
+    <meta name="twitter:image" content="https://skwolets.com/favicon/og-image.png">
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        SKWOLETS
+    </div>
+
+    <nav>
+        <a href="/">Главная</a>
+    </nav>
+
+</header>
+
+
+<section class="log-hero">
+
+    <div class="log-hero-content">
+
+        <div class="log-label">
+            SKWOLETS / СПИСОК ИЗМЕНЕНИЙ
+        </div>
+
+        <h1>
+            ПАТЧ 0.3.10466<br>
+        </h1>
+
+    </div>
+
+</section>
+
+
+<main class="devlog-article">
+
+    <!-- PROJECT -->
+
+    <section class="log-section">
+
+        <h2>ПРОЕКТ</h2>
+
+        <div class="control-list">
+
+            <div>
+                <span>UPDATE</span>
+                Переход на нативную сборку Unreal Engine 5.7.
+            </div>
+
+            <div>
+                <span>NEW</span>
+                Оборудование для автономного развёртывания и сетевого тестирования Dedicated Server.
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- OBJECTS -->
+
+    <section class="log-section">
+
+        <h2>ОБЪЕКТЫ</h2>
+
+        <div class="control-list">
+
+            <div>
+                <span>NEW</span>
+                Первоначальная реализация инвентаря, в настоящее время проходит тестирование.
+            </div>
+
+            <div>
+                <span>OPT</span>
+                Асинхронное чтение и запись данных базы с использованием выделенного рабочего потока.
+            </div>
+
+            <div>
+                <span>OPT</span>
+                Сокращение объёма хранимых данных в 9 раз благодаря собственной системе сериализации.
+            </div>
+
+            <div>
+                <span>NEW</span>
+                Подготовлена архитектура для загрузки контента на основе Asset Bundles.
+            </div>
+
+            <div>
+                <span>NEW</span>
+                Поиск экземпляров по родительскому объекту через индекс InstancesByParent.
+            </div>
+
+            <div>
+                <span>NEW</span>
+                Централизованная регистрация ресурсов через глобальный Asset Registry.
+            </div>
+
+            <div>
+                <span>UPDATE</span>
+                Унифицированный поиск определений ресурсов через единую карту реестра.
+            </div>
+
+            <div>
+                <span>FIX</span>
+                Устранена синхронная загрузка ресурсов во время выполнения.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MASTER SERVER -->
+
+    <section class="log-section">
+
+        <h2>МАСТЕР-СЕРВЕР</h2>
+
+        <div class="control-list">
+
+            <div>
+                <span>UPDATE</span>
+                Переписывание Master Server с Python на C++.
+            </div>
+
+            <div>
+                <span>UPDATE</span>
+                Переход на среду выполнения Linux.
+            </div>
+
+            <div>
+                <span>NEW</span>
+                Постоянное хранение данных на основе SQLite.
+            </div>
+
+            <div>
+                <span>NEW</span>
+                Собственный бинарный протокол взаимодействия с Dedicated Server.
+            </div>
+
+            <div>
+                <span>UPDATE</span>
+                Разделение каналов взаимодействия: HTTPS для игровых клиентов и отдельный канал для Dedicated Server.
+            </div>
+
+            <div>
+                <span>NEW</span>
+                Постоянные TCP-соединения между Dedicated Server и Master Server.
+            </div>
+
+            <div>
+                <span>NEW</span>
+                TLS-шифрование соединений с Dedicated Server.
+            </div>
+
+            <div>
+                <span>NEW</span>
+                Индивидуальные токены аутентификации и постоянные идентификаторы серверов.
+            </div>
+
+            <div>
+                <span>NEW</span>
+                Собственный корневой центр сертификации (Root CA) для проверки подлинности на основе сертификатов.
+            </div>
+
+            <div>
+                <span>NEW</span>
+                Интеграция Master Server Gateway в Dedicated Server на Unreal Engine.
+            </div>
+
+            <div>
+                <span>NEW</span>
+                Автоматическая регистрация Dedicated Server и выдача серверной идентичности.
+            </div>
+
+            <div>
+                <span>UPDATE</span>
+                Обновление состояния подключений игроков через существующий канал взаимодействия Gateway.
+            </div>
+
+            <div>
+                <span>UPDATE</span>
+                Измерение пинга через существующий игровой UDP-канал.
+            </div>
+
+            <div>
+                <span>NEW</span>
+                Отдельные очереди игроков для каждого сервера.
+            </div>
+
+            <div>
+                <span>NEW</span>
+                Обратный прокси Nginx для обработки HTTPS- и TCP-трафика.
+            </div>
+
+            <div>
+                <span>UPDATE</span>
+                Ограничения на количество соединений и запросов.
+            </div>
+
+            <div>
+                <span>UPDATE</span>
+                Система журналирования и диагностический вывод во время работы.
+            </div>
+
+            <div>
+                <span>FIX</span>
+                Обработка соединений и очистка состояния после неожиданного отключения Dedicated Server.
+            </div>
+
+            <div>
+                <span>FIX</span>
+                Устранение устаревших регистраций серверов после неожиданного разрыва соединения.
+            </div>
+
+            <div>
+                <span>FIX</span>
+                Исправлена обработка истечения срока действия резервирования места в очереди (TTL).
+            </div>
+
+            <div>
+                <span>FIX</span>
+                Исправлена синхронизация количества игроков при их подключении к Dedicated Server и отключении от него.
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+    NVXIII
+</footer>
+
+
+<button id="backToTop" class="back-to-top" aria-label="Наверх">
+    ↑
+</button>
+
+
+<script>
+
+const backToTop = document.getElementById("backToTop");
+
+window.addEventListener("scroll", () => {
+
+    if (window.scrollY > 500) {
+        backToTop.classList.add("visible");
+    } else {
+        backToTop.classList.remove("visible");
+    }
+
+});
+
+backToTop.addEventListener("click", () => {
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+});
+
+</script>
+
+
+<!-- Cloudflare Web Analytics -->
+<script type="module"
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "33b2f1748ba34543882b2375c96916b5"}'></script>
+<!-- End Cloudflare Web Analytics -->
+
+
+</body>
+</html>
