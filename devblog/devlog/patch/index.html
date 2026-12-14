@@ -1,0 +1,466 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Master Server — Patch Notes — SKWOLETS</title>
+
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/devblog/style.css">
+    <link rel="stylesheet" href="/devblog/devlog/master-server/style.css">
+
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="/favicon/site.webmanifest">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Master Server — Patch Notes — SKWOLETS">
+    <meta property="og:description" content="Technical changes and improvements to the SKWOLETS Master Server.">
+    <meta property="og:image" content="https://skwolets.com/favicon/og-image.png">
+    <meta property="og:site_name" content="SKWOLETS">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Master Server — Patch Notes — SKWOLETS">
+    <meta name="twitter:description" content="Technical changes and improvements to the SKWOLETS Master Server.">
+    <meta name="twitter:image" content="https://skwolets.com/favicon/og-image.png">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        SKWOLETS
+    </div>
+
+    <nav>
+        <a href="/">Home</a>
+    </nav>
+
+</header>
+
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+
+<section class="log-hero">
+
+    <div class="log-hero-content">
+
+        <div class="log-label">
+            SKWOLETS / DEV LOG / MASTER SERVER
+        </div>
+
+        <h1>
+            PATCH<br>
+            NOTES
+        </h1>
+
+        <p>
+            Technical changes and improvements
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ============================================================
+     PATCH NOTES
+============================================================ -->
+
+<main class="devlog-article">
+
+
+    <!-- CORE -->
+
+    <section class="log-section">
+
+        <div class="section-number">01 / CORE</div>
+
+        <h2>
+            CORE SYSTEM
+        </h2>
+
+        <div class="control-list">
+
+            <div>
+                <span>NEW</span>
+                Rewritten the Master Server from Python to C++.
+            </div>
+
+            <div>
+                <span>NEW</span>
+                Migrated the runtime environment from Windows to Linux.
+            </div>
+
+            <div>
+                <span>UPDATE</span>
+                Reworked the internal server architecture and communication layer.
+            </div>
+
+            <div>
+                <span>NEW</span>
+                Introduced a dedicated binary protocol for Dedicated Server communication.
+            </div>
+
+            <div>
+                <span>UPDATE</span>
+                Separated client-facing HTTPS API from the Dedicated Server communication channel.
+            </div>
+
+            <div>
+                <span>UPDATE</span>
+                Improved runtime stability and connection lifecycle management.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- UNREAL ENGINE -->
+
+    <section class="log-section section-black">
+
+        <div class="section-number">02 / ENGINE</div>
+
+        <h2>
+            UNREAL ENGINE
+            INTEGRATION
+        </h2>
+
+        <div class="control-list">
+
+            <div>
+                <span>NEW</span>
+                Integrated the Master Server Gateway directly into the Unreal Engine Dedicated Server.
+            </div>
+
+            <div>
+                <span>NEW</span>
+                Implemented direct client-to-server ping measurement through the Unreal Engine networking layer.
+            </div>
+
+            <div>
+                <span>UPDATE</span>
+                Ping is now measured against each Dedicated Server individually, rather than against the Master Server.
+            </div>
+
+            <div>
+                <span>NEW</span>
+                Added automatic Dedicated Server registration and identity provisioning.
+            </div>
+
+            <div>
+                <span>UPDATE</span>
+                Integrated player connection state updates into the existing Gateway communication channel.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- NETWORK -->
+
+    <section class="log-section">
+
+        <div class="section-number">03 / NETWORK</div>
+
+        <h2>
+            NETWORK & SECURITY
+        </h2>
+
+        <div class="control-list">
+
+            <div>
+                <span>NEW</span>
+                Implemented persistent TCP connections between Dedicated Servers and the Master Server.
+            </div>
+
+            <div>
+                <span>NEW</span>
+                Added TLS encryption for Dedicated Server communication.
+            </div>
+
+            <div>
+                <span>NEW</span>
+                Introduced server authentication using individual server tokens.
+            </div>
+
+            <div>
+                <span>NEW</span>
+                Added persistent server identity storage.
+            </div>
+
+            <div>
+                <span>NEW</span>
+                Introduced a dedicated Root Certificate Authority for certificate-based verification.
+            </div>
+
+            <div>
+                <span>UPDATE</span>
+                Added Nginx reverse proxy for HTTPS and TCP traffic.
+            </div>
+
+            <div>
+                <span>UPDATE</span>
+                Improved connection handling, validation and network limits.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SERVER MANAGEMENT -->
+
+    <section class="log-section section-black">
+
+        <div class="section-number">04 / MANAGEMENT</div>
+
+        <h2>
+            SERVER MANAGEMENT
+        </h2>
+
+        <div class="control-list">
+
+            <div>
+                <span>UPDATE</span>
+                Improved Dedicated Server registration and runtime state synchronization.
+            </div>
+
+            <div>
+                <span>NEW</span>
+                Added immediate player count updates when players join or leave a Dedicated Server.
+            </div>
+
+            <div>
+                <span>UPDATE</span>
+                Improved Heartbeat monitoring and server availability tracking.
+            </div>
+
+            <div>
+                <span>UPDATE</span>
+                Improved server identity validation.
+            </div>
+
+            <div>
+                <span>UPDATE</span>
+                Improved handling of server disconnections and unavailable instances.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- QUEUE -->
+
+    <section class="log-section">
+
+        <div class="section-number">05 / QUEUE</div>
+
+        <h2>
+            QUEUE SYSTEM
+        </h2>
+
+        <div class="control-list">
+
+            <div>
+                <span>UPDATE</span>
+                Improved queue management and server-specific queue handling.
+            </div>
+
+            <div>
+                <span>UPDATE</span>
+                Improved queue position and connection eligibility tracking.
+            </div>
+
+            <div>
+                <span>NEW</span>
+                Added connection reservations.
+            </div>
+
+            <div>
+                <span>NEW</span>
+                Implemented reservation expiration through TTL.
+            </div>
+
+            <div>
+                <span>UPDATE</span>
+                Improved separation between global player priority and server-specific queue reservations.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PRIORITY -->
+
+    <section class="log-section section-black">
+
+        <div class="section-number">06 / PRIORITY</div>
+
+        <h2>
+            GLOBAL PRIORITY
+        </h2>
+
+        <p class="lead">
+            Priority is no longer tied to an individual game server.
+        </p>
+
+        <div class="control-list">
+
+            <div>
+                <span>UPDATE</span>
+                Reworked player priority into a global player entitlement.
+            </div>
+
+            <div>
+                <span>UPDATE</span>
+                Priority is now associated with the player rather than an individual Dedicated Server.
+            </div>
+
+            <div>
+                <span>UPDATE</span>
+                Established a unified priority system across participating servers.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- INFRASTRUCTURE -->
+
+    <section class="log-section">
+
+        <div class="section-number">07 / INFRASTRUCTURE</div>
+
+        <h2>
+            INFRASTRUCTURE
+        </h2>
+
+        <div class="control-list">
+
+            <div>
+                <span>NEW</span>
+                Added Linux systemd service management.
+            </div>
+
+            <div>
+                <span>UPDATE</span>
+                Configured Nginx connection and request limits.
+            </div>
+
+            <div>
+                <span>UPDATE</span>
+                Improved runtime logging and diagnostic output.
+            </div>
+
+            <div>
+                <span>UPDATE</span>
+                Updated TLS certificate deployment and server-side configuration.
+            </div>
+
+            <div>
+                <span>UPDATE</span>
+                Improved persistent storage management using SQLite.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FINAL -->
+
+    <section class="log-final">
+
+        <h2>
+            CONTINUOUS
+            DEVELOPMENT
+        </h2>
+
+        <p class="lead">
+            The Master Server continues to evolve as part of the SKWOLETS infrastructure.
+        </p>
+
+        <p>
+            This update introduces substantial changes to the underlying implementation,
+            networking architecture and integration with Unreal Engine.
+        </p>
+
+        <p>
+            Further improvements will continue to expand the system's capabilities
+            and reliability.
+        </p>
+
+        <div class="final-statement">
+
+            <span>SKWOLETS / MASTER SERVER</span>
+
+            <strong>
+                Built from the ground up. Designed to scale.
+            </strong>
+
+        </div>
+
+    </section>
+
+
+</main>
+
+
+<footer>
+    NVXIII
+</footer>
+
+
+<button id="backToTop" class="back-to-top" aria-label="Back to top">
+    ↑
+</button>
+
+
+<script>
+
+const backToTop = document.getElementById("backToTop");
+
+window.addEventListener("scroll", () => {
+
+    if (window.scrollY > 500) {
+        backToTop.classList.add("visible");
+    } else {
+        backToTop.classList.remove("visible");
+    }
+
+});
+
+backToTop.addEventListener("click", () => {
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+});
+
+</script>
+
+<!-- Cloudflare Web Analytics -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "33b2f1748ba34543882b2375c96916b5"}'></script>
+<!-- End Cloudflare Web Analytics -->
+
+</body>
+</html>
