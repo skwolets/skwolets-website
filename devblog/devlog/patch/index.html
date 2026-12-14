@@ -19,15 +19,14 @@
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Patch Notes — SKWOLETS">
-    <meta property="og:description" content="Development updates, additions, improvements and fixes across SKWOLETS.">
+    <meta property="og:description" content="Development changes, additions, improvements and fixes across SKWOLETS.">
     <meta property="og:image" content="https://skwolets.com/favicon/og-image.png">
     <meta property="og:site_name" content="SKWOLETS">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Patch Notes — SKWOLETS">
-    <meta name="twitter:description" content="Development updates, additions, improvements and fixes across SKWOLETS.">
+    <meta name="twitter:description" content="Development changes, additions, improvements and fixes across SKWOLETS.">
     <meta name="twitter:image" content="https://skwolets.com/favicon/og-image.png">
-
 </head>
 
 <body>
@@ -45,10 +44,6 @@
 </header>
 
 
-<!-- ============================================================
-     HERO
-============================================================ -->
-
 <section class="log-hero">
 
     <div class="log-hero-content">
@@ -63,7 +58,7 @@
         </h1>
 
         <p>
-            Development changes, additions and fixes
+            Development changes, additions and fixes.
         </p>
 
     </div>
@@ -71,24 +66,16 @@
 </section>
 
 
-<!-- ============================================================
-     PATCH NOTES
-============================================================ -->
-
 <main class="devlog-article">
 
 
-    <!-- ========================================================
-         PATCH 001
-    ========================================================= -->
+    <!-- MASTER SERVER -->
 
     <section class="log-section">
 
-        <div class="section-number">001 / MASTER SERVER</div>
+        <div class="section-number">SYSTEM / 01</div>
 
-        <h2>
-            MASTER SERVER REWORK
-        </h2>
+        <h2>MASTER SERVER</h2>
 
         <div class="control-list">
 
@@ -103,37 +90,13 @@
             </div>
 
             <div>
-                <span>UPDATE</span>
-                Reworked the internal server architecture and connection lifecycle.
-            </div>
-
-            <div>
                 <span>NEW</span>
                 Introduced SQLite-based persistent storage.
             </div>
 
-        </div>
-
-    </section>
-
-
-    <!-- ========================================================
-         PATCH 002
-    ========================================================= -->
-
-    <section class="log-section section-black">
-
-        <div class="section-number">002 / MASTER SERVER</div>
-
-        <h2>
-            COMMUNICATION PROTOCOL
-        </h2>
-
-        <div class="control-list">
-
             <div>
                 <span>NEW</span>
-                Introduced a dedicated binary protocol for Dedicated Server communication.
+                Implemented a custom binary protocol for Dedicated Server communication.
             </div>
 
             <div>
@@ -151,63 +114,15 @@
                 Added TLS encryption for Dedicated Server communication.
             </div>
 
-        </div>
-
-    </section>
-
-
-    <!-- ========================================================
-         PATCH 003
-    ========================================================= -->
-
-    <section class="log-section">
-
-        <div class="section-number">003 / MASTER SERVER</div>
-
-        <h2>
-            SERVER IDENTITY & AUTHENTICATION
-        </h2>
-
-        <div class="control-list">
-
             <div>
                 <span>NEW</span>
-                Introduced individual authentication tokens for Dedicated Servers.
-            </div>
-
-            <div>
-                <span>NEW</span>
-                Added persistent server identity storage.
+                Introduced individual authentication tokens and persistent server identities.
             </div>
 
             <div>
                 <span>NEW</span>
                 Introduced a dedicated Root Certificate Authority for certificate-based verification.
             </div>
-
-            <div>
-                <span>UPDATE</span>
-                Reworked server identity validation and connection authentication.
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- ========================================================
-         PATCH 004
-    ========================================================= -->
-
-    <section class="log-section section-black">
-
-        <div class="section-number">004 / MASTER SERVER</div>
-
-        <h2>
-            UNREAL ENGINE INTEGRATION
-        </h2>
-
-        <div class="control-list">
 
             <div>
                 <span>NEW</span>
@@ -224,63 +139,10 @@
                 Integrated player connection state updates into the existing Gateway communication channel.
             </div>
 
-        </div>
-
-    </section>
-
-
-    <!-- ========================================================
-         PATCH 005
-    ========================================================= -->
-
-    <section class="log-section">
-
-        <div class="section-number">005 / MASTER SERVER</div>
-
-        <h2>
-            SERVER DISCOVERY & STATE
-        </h2>
-
-        <div class="control-list">
-
-            <div>
-                <span>UPDATE</span>
-                Reworked Dedicated Server registration and runtime state synchronization.
-            </div>
-
-            <div>
-                <span>NEW</span>
-                Added immediate player count updates when players join or leave a Dedicated Server.
-            </div>
-
             <div>
                 <span>NEW</span>
                 Added server browser information for player count, queue size and time of day.
             </div>
-
-            <div>
-                <span>UPDATE</span>
-                Improved server availability tracking and disconnection handling.
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- ========================================================
-         PATCH 006
-    ========================================================= -->
-
-    <section class="log-section section-black">
-
-        <div class="section-number">006 / MASTER SERVER</div>
-
-        <h2>
-            DIRECT SERVER PING
-        </h2>
-
-        <div class="control-list">
 
             <div>
                 <span>NEW</span>
@@ -289,32 +151,8 @@
 
             <div>
                 <span>UPDATE</span>
-                Ping is measured against each Dedicated Server individually, rather than against the Master Server.
-            </div>
-
-            <div>
-                <span>UPDATE</span>
                 Integrated ping measurement into the existing gameplay UDP communication.
             </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- ========================================================
-         PATCH 007
-    ========================================================= -->
-
-    <section class="log-section">
-
-        <div class="section-number">007 / MASTER SERVER</div>
-
-        <h2>
-            QUEUE & RESERVATION SYSTEM
-        </h2>
-
-        <div class="control-list">
 
             <div>
                 <span>NEW</span>
@@ -322,38 +160,9 @@
             </div>
 
             <div>
-                <span>UPDATE</span>
-                Added queue position and connection eligibility tracking.
-            </div>
-
-            <div>
                 <span>NEW</span>
-                Implemented connection reservations.
+                Implemented connection reservations and reservation expiration through TTL.
             </div>
-
-            <div>
-                <span>NEW</span>
-                Added reservation expiration through TTL.
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- ========================================================
-         PATCH 008
-    ========================================================= -->
-
-    <section class="log-section section-black">
-
-        <div class="section-number">008 / MASTER SERVER</div>
-
-        <h2>
-            SERVER INFRASTRUCTURE
-        </h2>
-
-        <div class="control-list">
 
             <div>
                 <span>NEW</span>
@@ -385,29 +194,42 @@
     </section>
 
 
-    <!-- ========================================================
-         FUTURE PATCHES
+    <!-- ITEMS -->
 
-         Add new systems and updates here.
-         Continue the global numbering.
+    <section class="log-section section-black">
 
-         Example:
+        <div class="section-number">SYSTEM / 02</div>
 
-         009 / ITEMS
-         ITEM DEFINITION SYSTEM
+        <h2>ITEMS</h2>
 
-         010 / INVENTORY
-         INVENTORY ARCHITECTURE
+        <div class="control-list">
 
-         011 / MASTER SERVER
-         GLOBAL PRIORITY SYSTEM
+            <!-- Add item system changes here. -->
 
-    ========================================================= -->
+        </div>
+
+    </section>
 
 
-    <!-- ========================================================
-         FINAL
-    ========================================================= -->
+    <!-- INVENTORY -->
+
+    <section class="log-section">
+
+        <div class="section-number">SYSTEM / 03</div>
+
+        <h2>INVENTORY</h2>
+
+        <div class="control-list">
+
+            <!-- Add inventory system changes here. -->
+
+        </div>
+
+    </section>
+
+
+    <!-- Add more systems as development progresses. -->
+
 
     <section class="log-final">
 
@@ -417,12 +239,12 @@
         </h2>
 
         <p class="lead">
-            Every update is part of the ongoing development of SKWOLETS.
+            Every system is continuously evolving.
         </p>
 
         <p>
-            This changelog documents new features, architectural changes,
-            improvements and fixes across the project.
+            This changelog documents the ongoing development of SKWOLETS,
+            including new features, architectural changes, improvements and fixes.
         </p>
 
         <div class="final-statement">
@@ -478,7 +300,8 @@ backToTop.addEventListener("click", () => {
 
 
 <!-- Cloudflare Web Analytics -->
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+<script type="module"
+        src="https://static.cloudflareinsights.com/beacon.min.js"
         data-cf-beacon='{"token": "33b2f1748ba34543882b2375c96916b5"}'></script>
 <!-- End Cloudflare Web Analytics -->
 
