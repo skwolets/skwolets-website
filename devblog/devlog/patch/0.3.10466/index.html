@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Patch 0.3.10466 — SKWOLETS</title>
+
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/devblog/style.css">
+    <link rel="stylesheet" href="/devblog/devlog/master-server/style.css">
+
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="/favicon/site.webmanifest">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Patch 0.3.10466 — SKWOLETS">
+    <meta property="og:description" content="Development updates, new features, optimizations and fixes in SKWOLETS patch 0.3.10466.">
+
+    <meta property="og:image" content="https://skwolets.com/favicon/og-image.png">
+    <meta property="og:site_name" content="SKWOLETS">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Patch 0.3.10466 — SKWOLETS">
+    <meta name="twitter:description" content="Development updates, new features, optimizations and fixes in SKWOLETS patch 0.3.10466.">
+    <meta name="twitter:image" content="https://skwolets.com/favicon/og-image.png">
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        SKWOLETS
+    </div>
+
+    <nav>
+        <a href="/">Home</a>
+    </nav>
+
+</header>
+
+
+<section class="log-hero">
+
+    <div class="log-hero-content">
+
+        <div class="log-label">
+            SKWOLETS / PATCH NOTES
+        </div>
+
+        <h1>
+            PATCH 0.3.10466<br>
+        </h1>
+
+    </div>
+
+</section>
+
+
+<main class="devlog-article">
+
+    <!-- PROJECT -->
+
+    <section class="log-section">
+
+        <h2>PROJECT</h2>
+
+        <div class="control-list">
+
+            <div>
+                <span>UPDATE</span>
+                Migration to a native Unreal Engine 5.7 build.
+            </div>
+
+            <div>
+                <span>NEW</span>
+                Dedicated Server hardware for standalone deployment and network testing.
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- OBJECTS -->
+
+    <section class="log-section">
+
+        <h2>OBJECTS</h2>
+
+        <div class="control-list">
+
+            <div>
+                <span>NEW</span>
+                Initial inventory implementation, currently undergoing testing.
+            </div>
+
+            <div>
+                <span>OPT</span>
+                Asynchronous database reads and writes on a dedicated worker thread.
+            </div>
+
+            <div>
+                <span>OPT</span>
+                9x reduction in database storage through custom serialization.
+            </div>
+
+            <div>
+                <span>NEW</span>
+                Architecture prepared for Asset Bundle-based content loading.
+            </div>
+
+            <div>
+                <span>NEW</span>
+                Parent-indexed instance lookup through InstancesByParent.
+            </div>
+
+            <div>
+                <span>NEW</span>
+                Centralized asset registration through a global Asset Registry.
+            </div>
+    
+            <div>
+                <span>UPDATE</span>
+                Unified asset definition lookup through a single registry map.
+            </div>
+    
+            <div>
+                <span>FIX</span>
+                Eliminated synchronous asset loading during runtime.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MASTER SERVER -->
+
+    <section class="log-section">
+
+        <h2>MASTER SERVER</h2>
+
+        <div class="control-list">
+
+            <div>
+                <span>UPDATE</span>
+                Master Server rewrite from Python to C++.
+            </div>
+
+            <div>
+                <span>UPDATE</span>
+                Linux runtime environment.
+            </div>
+
+            <div>
+                <span>NEW</span>
+                SQLite-based persistent storage.
+            </div>
+
+            <div>
+                <span>NEW</span>
+                Custom binary communication protocol for Dedicated Servers.
+            </div>
+
+            <div>
+                <span>UPDATE</span>
+                Separation of client-facing HTTPS and Dedicated Server communication channels.
+            </div>
+
+            <div>
+                <span>NEW</span>
+                Persistent TCP connections between Dedicated Servers and the Master Server.
+            </div>
+
+            <div>
+                <span>NEW</span>
+                TLS encryption for Dedicated Server communication.
+            </div>
+
+            <div>
+                <span>NEW</span>
+                Individual authentication tokens and persistent server identities.
+            </div>
+
+            <div>
+                <span>NEW</span>
+                Dedicated Root Certificate Authority for certificate-based verification.
+            </div>
+
+            <div>
+                <span>NEW</span>
+                Master Server Gateway integrated into Unreal Engine Dedicated Servers.
+            </div>
+
+            <div>
+                <span>NEW</span>
+                Automatic Dedicated Server registration and identity provisioning.
+            </div>
+
+            <div>
+                <span>UPDATE</span>
+                Player connection state updates through the existing Gateway communication channel.
+            </div>
+
+            <div>
+                <span>UPDATE</span>
+                Ping measurement through the existing gameplay UDP communication.
+            </div>
+
+            <div>
+                <span>NEW</span>
+                Server-specific player queues.
+            </div>
+
+            <div>
+                <span>NEW</span>
+                Nginx reverse proxy for HTTPS and TCP traffic.
+            </div>
+
+            <div>
+                <span>UPDATE</span>
+                Connection and request limits.
+            </div>
+
+            <div>
+                <span>UPDATE</span>
+                Runtime logging and diagnostic output.
+            </div>
+
+            <div>
+                <span>FIX</span>
+                Connection handling and cleanup after unexpected Dedicated Server disconnections.
+            </div>
+
+            <div>
+                <span>FIX</span>
+                Stale server registrations after unexpected connection loss.
+            </div>
+
+            <div>
+                <span>FIX</span>
+                Queue reservation expiration and TTL handling.
+            </div>
+
+            <div>
+                <span>FIX</span>
+                Player count synchronization when players join or leave Dedicated Servers.
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+    NVXIII
+</footer>
+
+
+<button id="backToTop" class="back-to-top" aria-label="Back to top">
+    ↑
+</button>
+
+
+<script>
+
+const backToTop = document.getElementById("backToTop");
+
+window.addEventListener("scroll", () => {
+
+    if (window.scrollY > 500) {
+        backToTop.classList.add("visible");
+    } else {
+        backToTop.classList.remove("visible");
+    }
+
+});
+
+backToTop.addEventListener("click", () => {
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+});
+
+</script>
+
+
+<!-- Cloudflare Web Analytics -->
+<script type="module"
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "33b2f1748ba34543882b2375c96916b5"}'></script>
+<!-- End Cloudflare Web Analytics -->
+
+
+</body>
+</html>
